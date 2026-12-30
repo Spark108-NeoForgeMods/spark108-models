@@ -24,6 +24,14 @@ class ModelsConfigTest {
         ConfigTestAccess.initialize(root);
         ModelsConfig.register(root);
         ConfigurationSection section = ConfigManager.get("models");
+        var label = ConfigTestAccess.catalogLabel(section);
+        assertEquals("Статуи", label.title());
+        assertFalse(label.description().isEmpty());
+        var file = ConfigTestAccess.open(section);
+        assertEquals(section.getKeys(), file.labels.keySet());
+        assertEquals(section.getKeys(), file.values().keySet());
+        assertEquals("Отключить крафт статуй", file.labels.get("disableCrafting").title());
+        assertTrue(file.labels.get("disableCrafting").description().contains("/reload"));
         assertFalse(ModelsConfig.craftingEnabled());
         assertArrayEquals(source, Files.readAllBytes(legacy));
 

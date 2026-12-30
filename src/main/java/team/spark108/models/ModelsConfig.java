@@ -11,7 +11,10 @@ import ru.spark108.core.ConfigurationSection;
 
 final class ModelsConfig {
     private static final String KEY = "disableCrafting";
-    private static final ConfigurationSection CONFIG = new ConfigurationSection("models").add(KEY, false);
+    private static final ConfigurationSection CONFIG = new ConfigurationSection("models")
+            .describe("Статуи", "Рецепты статуй и смена позы Тору в сетке крафта.")
+            .add(KEY, false, "Отключить крафт статуй",
+                    "Отключает все рецепты статуй, включая смену позы. Для применения выполните /reload.");
 
     private ModelsConfig() {}
 
