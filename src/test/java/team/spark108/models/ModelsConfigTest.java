@@ -9,6 +9,7 @@ import org.junit.Test;
 import org.junit.Rule;
 import org.junit.rules.TemporaryFolder;
 import ru.spark108.core.ConfigManager;
+import ru.spark108.core.ConfigEditor;
 import ru.spark108.core.ConfigTestAccess;
 import ru.spark108.core.ConfigurationSection;
 
@@ -38,6 +39,15 @@ public class ModelsConfigTest {
             home.set(null, previous);
         }
         ConfigurationSection section = ConfigManager.get("models");
+        ConfigurationSection.Display label = ConfigTestAccess.catalogLabel(section);
+        assertEquals("Статуи", label.title());
+        assertFalse(label.description().isEmpty());
+        ConfigEditor.Response file = ConfigTestAccess.open(section);
+        assertEquals(section.getKeys(), file.labels.keySet());
+        assertEquals(1, file.values().entrySet().size());
+        assertTrue(file.values().has("disableCrafting"));
+        assertEquals("Отключить крафт статуй", file.labels.get("disableCrafting").title());
+        assertTrue(file.labels.get("disableCrafting").description().contains("перезапустите"));
         assertFalse(ModelsConfig.craftingEnabled());
         assertArrayEquals(source, Files.readAllBytes(legacy));
 
