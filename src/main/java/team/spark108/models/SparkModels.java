@@ -15,7 +15,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 @Mod(modid = SparkModels.ID, name = "Spark108 Models", version = "@VERSION@", acceptedMinecraftVersions = "[1.7.10]",
-        dependencies = "required-after:spark108core@[1.5,)")
+        dependencies = "required-after:spark108core@[@CORE_VERSION@,)")
 public final class SparkModels {
     public static final String ID = "spark108models";
 
